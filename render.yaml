@@ -1,0 +1,16 @@
+# Render.com blueprint for the backend API.
+# The build step downloads the datasets (GTFS + delay history) since they are
+# not committed to git. Deploy with: connect the repo on Render and it picks
+# this up automatically, or `render blueprint launch`.
+services:
+  - type: web
+    name: transit-cascade-api
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r backend/requirements.txt && python -m backend.download_data"
+    startCommand: "uvicorn backend.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: TRANSIT_SIM_DEMO_LIVE
+        value: "1"

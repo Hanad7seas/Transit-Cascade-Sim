@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Downloaded / generated datasets (fetch with `python -m backend.download_data`)
+backend/data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.env
